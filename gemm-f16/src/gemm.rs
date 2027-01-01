@@ -803,7 +803,7 @@ pub mod f16 {
             if gemm_common::feature_detected!("avx512f") {
                 return avx512f::gemm_basic;
             }
-            if gemm_common::feature_detected!("fma") {
+            if gemm_common::feature_detected!("fma") && gemm_common::feature_detected!("avx2") {
                 fma::gemm_basic
             } else {
                 scalar::gemm_basic
